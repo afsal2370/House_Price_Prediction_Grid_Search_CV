@@ -1,62 +1,185 @@
-# House_Price_Prediction_Grid_Search_CV
+# 🏠 Bengaluru House Price Prediction
 
-An end-to-end machine learning project designed to clean, process, and analyze the **Bengaluru House Price Dataset** to build highly accurate regression pipelines that estimate real estate valuations based on physical characteristics and geographical metadata.
-
----
-
-## 📊 Dataset Insights & Architecture
-The underlying source data (`Bengaluru_House_Data.csv`) contains **13,320 operational observations** spanning 9 structural attributes:
-* `area_type`: Structural breakdown of real estate categories (Super built-up, Plot, Built-up, Carpet Area).
-* `availability`: Move-in readiness windows or explicit dates.
-* `location`: Specific sub-localities in Bengaluru (1,305 unique values).
-* `size`: Property dimensions (BHK/Bedroom counts ranging up to 43 rooms).
-* `society`: Residential layout/housing complex names.
-* `total_sqft`: Continuous floor area measurement (containing mixed string representations, ranges, and unit flags).
-* `bath` / `balcony`: Numerical indicators for internal installations.
-* `price`: **Target Vector** denominated in Lakhs (₹).
+A Machine Learning project that predicts house prices in Bengaluru using property features such as house size, total square feet, and number of bathrooms. The project includes data preprocessing, exploratory data analysis (EDA), feature engineering, model training, hyperparameter tuning, and model serialization.
 
 ---
 
-## 🛠️ Data Engineering & Pipeline Transformation
-The pipeline executes systematic transformations to clean and prepare inputs for high-performance estimators:
+## 📌 Project Overview
 
-1.  **Dimensional Restructuring & Pruning**:
-    * Dropped `society` and `availability` due to high sparsity (~41% missing values) and low predictive weights.
-    * Enforced row-wise drops for missing values localized inside critical fields (`location`, `size`).
-2.  **Imputation Strategies**:
-    * Leveraged statistical medians to handle null indicators gracefully within continuous domains (`bath`, `balcony`, `total_sqft`).
-3.  **Complex Parser Implementation**:
-    * Designed a functional text transformation system (`convert_sqft`) capable of parsing range boundaries (e.g., `'1000 - 1285'` mapped to average calculation `1142.5`) and dirty unit strings into computational `float64` elements.
-4.  **Categorical & Structural Normalization**:
-    * Standardized the multi-format string column `size` using a uniform categorical mapping dictionary to handle numeric room indexes uniformly (`'2 BHK'`, `'4 Bedroom'`, `'1 RK'` $\rightarrow$ explicit ordinal integer representations).
-    * Applied Scikit-Learn's `LabelEncoder` to translate structural `area_type` states into vectorized configurations.
+The objective of this project is to build a regression model that can accurately predict house prices based on selected property features.
+
+The workflow includes:
+
+- Data Understanding
+- Data Cleaning
+- Feature Engineering
+- Categorical Encoding
+- Exploratory Data Analysis (EDA)
+- Model Training
+- Model Evaluation
+- Hyperparameter Tuning
+- Model Saving
 
 ---
 
-## 📈 Modeling & Performance Matrix
-The workbook implements a comprehensive comparison across a suite of regression architectures (`train_test_split`). Below is the evaluation tracking matrix obtained from your codebase:
+## 📂 Dataset
 
-| Estimator / Baseline Model | $R^2$ Score | Mean Absolute Error (MAE) | Root Mean Squared Error (RMSE) |
-| :--- | :---: | :---: | :---: |
-| **Linear Regression** | 0.5045 | 46.0840 | 110.4751 |
-| **Support Vector Regressor (SVR)** | 0.2902 | 44.3075 | 132.2277 |
-| **Decision Tree Regressor** | 0.4811 | 40.3654 | 113.0593 |
-| **K-Neighbors Regressor** | 0.6013 | 39.2593 | 99.1017 |
-| **Random Forest Regressor** | 0.6160 | 38.0717 | 97.2534 |
-| **Gradient Boosting Regressor (Base)** | 0.6189 | 38.8787 | 96.8968 |
-| **Optimized Gradient Boosting (Final)** | **0.6523** | **38.4168** | **92.5508** |
+The dataset contains information about residential properties in Bengaluru, including:
 
-### 🔧 Hyperparameter Optimization
-To maximize variance capture and minimize generalization error, a `RandomizedSearchCV` exploration was conducted over the `GradientBoostingRegressor` parameters space. 
+- Area Type
+- Location
+- Size (BHK)
+- Total Square Feet
+- Number of Bathrooms
+- Number of Balconies
+- Price
 
-The **Championship Configuration** deployed for the final pipeline is:
+---
+
+## 🛠 Technologies Used
+
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Pickle
+
+---
+
+## 📊 Data Preprocessing
+
+The following preprocessing steps were performed:
+
+- Removed unnecessary columns
+  - Society
+  - Availability
+- Handled missing values
+- Converted `total_sqft` into numeric values
+- Standardized the `size` column
+- Encoded categorical variables
+- Removed remaining null values
+
+---
+
+## 📈 Exploratory Data Analysis
+
+EDA includes:
+
+- Dataset information
+- Missing value analysis
+- Statistical summary
+- Unique value inspection
+- Correlation heatmap
+- Feature correlation analysis
+
+---
+
+## 🤖 Machine Learning Models
+
+The project experiments with several regression techniques including:
+
+- Linear Regression
+- Decision Tree Regressor
+- Random Forest Regressor
+- Support Vector Regressor (SVR)
+- K-Nearest Neighbors (KNN)
+- Gradient Boosting Regressor
+
+The final model is a **Gradient Boosting Regressor** optimized using **RandomizedSearchCV**.
+
+---
+
+## ⚙ Hyperparameter Tuning
+
+Two optimization techniques were used:
+
+- GridSearchCV
+- RandomizedSearchCV
+
+These methods were used to determine the best model parameters for improved prediction accuracy.
+
+---
+
+## 📏 Model Evaluation
+
+The model is evaluated using:
+
+- R² Score
+- Mean Absolute Error (MAE)
+- Mean Squared Error (MSE)
+- Root Mean Squared Error (RMSE)
+
+---
+
+## 💾 Model Saving
+
+The trained model is saved using Pickle.
+
 ```python
-model7 = GradientBoostingRegressor(
-    learning_rate=0.01,
-    max_depth=5,
-    min_samples_leaf=4,
-    min_samples_split=5,
-    n_estimators=300,
-    subsample=0.8,
-    random_state=42
-)
+import pickle
+
+pickle.dump(model, open("model7.pkl", "wb"))
+```
+
+---
+
+## 📁 Project Structure
+
+```
+Bengaluru-House-Price-Prediction/
+│
+├── Bangaluru_House_Price_Dataset.ipynb
+├── model7.pkl
+├── README.md
+└── Bengaluru_House_Data.csv
+```
+
+---
+
+## 🚀 How to Run
+
+1. Clone the repository
+
+```bash
+git clone https://github.com/yourusername/Bengaluru-House-Price-Prediction.git
+```
+
+2. Install the required libraries
+
+```bash
+pip install pandas numpy matplotlib seaborn scikit-learn
+```
+
+3. Open the notebook
+
+```bash
+jupyter notebook
+```
+
+4. Run all notebook cells.
+
+---
+
+## 📌 Future Improvements
+
+- Include Location as an encoded feature
+- Build a Flask or Streamlit web application
+- Deploy the model online
+- Compare additional ensemble models such as XGBoost and LightGBM
+- Perform advanced feature engineering
+
+---
+
+## 👨‍💻 Author
+
+**Afsal**
+
+Feel free to connect and contribute to this project.
+
+---
+
+## 📄 License
+
+This project is for educational and learning purposes.
